@@ -1,0 +1,41 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+
+    font-family: sans-serif;
+}
+
+.form-container {
+    height: 100vh;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    
+    background-color: whitesmoke;
+}
+
+form {
+    width: 40%;
+    display: grid;
+    gap: 10px;
+    padding: 20px;
+
+    background-color: white;
+}
+
+form input {
+    padding: 10px;
+    letter-spacing: 1px;
+}
+
+form input[type="submit"] {
+    background-color: black;
+    color: white;
+    cursor: pointer;
+}
+
+form #message {
+    color: red;
+}
