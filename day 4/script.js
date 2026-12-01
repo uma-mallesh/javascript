@@ -12,6 +12,13 @@ const changeColor = () => {
     }
 
     display.style.backgroundColor = colorCode
-    colorUnit.innerHTML = colorCode
+    colorUnit.textContent = `NEW SHADE: ${colorCode.toUpperCase()}`
+    display.setAttribute("aria-label", `Color preview ${colorCode.toUpperCase()}`)
+
+    display.classList.remove("is-changing")
+    colorUnit.classList.remove("is-changing")
+    void display.offsetWidth
+    display.classList.add("is-changing")
+    colorUnit.classList.add("is-changing")
     
 }

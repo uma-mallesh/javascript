@@ -3,23 +3,46 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
+    <meta name="theme-color" content="#070812">
+    <title>Nocturne Color Lab | 04</title>
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
-    
-    <h1>color generator</h1>
+    <main class="arcade">
+        <div class="retro-sun" aria-hidden="true"></div>
 
-    <button onclick="changeColor()">change color</button>
+        <section class="console" aria-labelledby="page-title">
+            <header class="topline">
+                <span class="brand"><span class="brand-light"></span> NOCTURNE COLOR LAB</span>
+                <span class="edition">VOL. 04 <span>—</span> AFTER DARK</span>
+            </header>
 
-    <p id="color-unit"></p>
+            <p class="eyebrow">COLOR FROM THE VOID</p>
+            <h1 id="page-title">Find your <span>afterglow.</span></h1>
+            <p class="intro">Reach into the dark. Every pulse reveals a new hue, a new atmosphere, a new afterglow.</p>
 
-    <div  id="display"></div>
+            <button type="button" onclick="changeColor()">
+                <span class="spark" aria-hidden="true">✦</span>
+                Generate a color
+                <span class="button-arrow" aria-hidden="true">↗</span>
+            </button>
 
+            <section class="color-readout" aria-label="Generated color">
+                <div class="readout-label">
+                    <span>COLOR FREQUENCY</span>
+                    <span class="signal">SIGNAL LIVE</span>
+                </div>
+                <p id="color-unit" class="color-code" aria-live="polite">A new color is waiting...</p>
+                <div id="display" role="img" aria-label="Color preview"></div>
+            </section>
 
-    <img src="" alt="">
-
-
+            <footer class="footer">
+                <span>DARK MATTER / BRIGHT IDEAS</span>
+                <span class="footer-star" aria-hidden="true">✳</span>
+                <span>PULSE TO RECOLOR</span>
+            </footer>
+        </section>
+    </main>
     <script src="script.js"></script>
 </body>
 </html>

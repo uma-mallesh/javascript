@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#090d16">
+    <title>Neon Arcade | Tic-Tac-Toe</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <main class="game-shell" id="game-shell" data-turn="X">
+        <section class="game-card" aria-labelledby="game-title">
+            <header class="card-topline">
+                <div class="brand"><span class="brand-icon" aria-hidden="true">✦</span> NEON ARCADE</div>
+                <button class="sound-toggle" id="sound-toggle" type="button" aria-label="Turn sound on" aria-pressed="false">
+                    <svg viewBox="0 0 24 24" aria-hidden="true">
+                        <path d="M4 10v4h4l5 4V6l-5 4H4Z" />
+                        <path d="M17 9a5 5 0 0 1 0 6M19.5 6.5a9 9 0 0 1 0 11" />
+                        <path class="mute-slash" d="m4 4 16 16" />
+                    </svg>
+                </button>
+            </header>
+
+            <div class="hero">
+                <p class="eyebrow">A CLASSIC, RECHARGED</p>
+                <h1 id="game-title"><span>Tic</span> Tac Toe</h1>
+                <p class="hero-copy">Three in a row. One neon-bright victory.</p>
+            </div>
+
+            <section class="scoreboard" aria-label="Match score">
+                <div class="score-card x-score">
+                    <span class="score-label">X Wins</span>
+                    <span class="score-value" id="score-x">0</span>
+                </div>
+                <div class="score-card">
+                    <span class="score-label">Draws</span>
+                    <span class="score-value" id="score-draw">0</span>
+                </div>
+                <div class="score-card o-score">
+                    <span class="score-label">O Wins</span>
+                    <span class="score-value" id="score-o">0</span>
+                </div>
+            </section>
+
+            <div class="turn-indicator" id="turn-indicator" data-turn="X" role="status" aria-live="polite">
+                <span class="turn-pill" aria-hidden="true"></span>
+                <span class="turn-label turn-label-x">PLAYER X</span>
+                <span class="turn-label turn-label-o">PLAYER O</span>
+            </div>
+
+            <div class="control-row">
+                <div class="mode-switch" id="mode-switch" data-mode="local" role="group" aria-label="Game mode">
+                    <button class="mode-option" type="button" data-mode="local" aria-pressed="true">2-Player Local</button>
+                    <button class="mode-option" type="button" data-mode="ai" aria-pressed="false">vs. AI</button>
+                </div>
+                <label class="difficulty-control" id="difficulty-control" hidden>
+                    <span class="sr-only">AI difficulty</span>
+                    <select class="difficulty-select" id="ai-difficulty" aria-label="AI difficulty">
+                        <option value="easy">Easy AI</option>
+                        <option value="unbeatable">Unbeatable</option>
+                    </select>
+                </label>
+            </div>
+
+            <p class="game-status" id="game-status" role="status" aria-live="polite">Player X goes first.</p>
+
+            <div class="board-wrap">
+                <div class="board" id="board" role="group" aria-label="Tic-Tac-Toe board">
+                    <button class="cell is-empty" type="button" data-index="0" aria-label="Row 1, column 1, empty"></button>
+                    <button class="cell is-empty" type="button" data-index="1" aria-label="Row 1, column 2, empty"></button>
+                    <button class="cell is-empty" type="button" data-index="2" aria-label="Row 1, column 3, empty"></button>
+                    <button class="cell is-empty" type="button" data-index="3" aria-label="Row 2, column 1, empty"></button>
+                    <button class="cell is-empty" type="button" data-index="4" aria-label="Row 2, column 2, empty"></button>
+                    <button class="cell is-empty" type="button" data-index="5" aria-label="Row 2, column 3, empty"></button>
+                    <button class="cell is-empty" type="button" data-index="6" aria-label="Row 3, column 1, empty"></button>
+                    <button class="cell is-empty" type="button" data-index="7" aria-label="Row 3, column 2, empty"></button>
+                    <button class="cell is-empty" type="button" data-index="8" aria-label="Row 3, column 3, empty"></button>
+                    <svg class="grid-lines" viewBox="0 0 300 300" preserveAspectRatio="none" aria-hidden="true">
+                        <line x1="100" y1="8" x2="100" y2="292" pathLength="100" />
+                        <line x1="200" y1="8" x2="200" y2="292" pathLength="100" />
+                        <line x1="8" y1="100" x2="292" y2="100" pathLength="100" />
+                        <line x1="8" y1="200" x2="292" y2="200" pathLength="100" />
+                    </svg>
+                    <svg class="win-line" id="win-line" viewBox="0 0 300 300" preserveAspectRatio="none" aria-hidden="true">
+                        <line id="win-strike" x1="10" y1="50" x2="290" y2="50" pathLength="100" />
+                    </svg>
+                </div>
+            </div>
+
+            <div class="bottom-row">
+                <button class="play-again" id="play-again" type="button" hidden>Play Again</button>
+                <button class="reset-scores" id="reset-scores" type="button">Reset scores</button>
+            </div>
+            <p class="game-footer">CHOOSE YOUR MARK. CLAIM YOUR GRID.</p>
+        </section>
+    </main>
+    <canvas class="confetti-canvas" id="confetti-canvas" aria-hidden="true"></canvas>
+
+    <script src="script.js"></script>
+</body>
+</html>

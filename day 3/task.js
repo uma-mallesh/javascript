@@ -1,24 +1,11 @@
-// const changeText = () => {
-//     let display =document.getElementById('display')
+const response = document.getElementById("name")
+const responseText = response.querySelector(".response-text")
+const helloButton = document.getElementById("hello-button")
 
-//     // console.log(display)
-//     display.innerHTML = "<b>mallesh</b>"
-//     // display.innerText = "<b>hello</b>"
-// }
-// let count=0
-// let displaycount = document.getElementById("displaycount")
-// const countInc = () => {
-//     count++
-    
-//     displaycount.innerHTML = count
-// }
-
-
-// const countDec = () => {
-//     if (count >0){    count--
-//     }
-//     displaycount.innerHTML = count
-// }
-
-let name = document.getElementById("name")
-const Name = () = >
+helloButton.addEventListener("click", () => {
+    responseText.textContent = "Signal received. The DOM is responding."
+    response.classList.remove("is-active")
+    void response.offsetWidth
+    response.classList.add("is-active")
+    helloButton.querySelector("span").textContent = "Run interaction again"
+})

@@ -1,11 +1,531 @@
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+:root {
+    color-scheme: dark;
+    font-family: "Trebuchet MS", "Segoe UI", sans-serif;
+    font-synthesis: none;
+    text-rendering: optimizeLegibility;
+}
+
+body {
+    min-width: 320px;
+    min-height: 100vh;
+    margin: 0;
+    background: #05060d;
+    color: #f0f3ff;
+}
+
+.arcade {
+    position: relative;
+    display: grid;
+    min-height: 100vh;
+    place-items: center;
+    overflow: hidden;
+    isolation: isolate;
+    padding: 32px 20px;
+    background:
+        radial-gradient(ellipse at 50% 38%, rgba(38, 35, 91, 0.3), transparent 54%),
+        radial-gradient(ellipse at 8% 86%, rgba(8, 92, 111, 0.16), transparent 36%),
+        linear-gradient(180deg, #05060d 0%, #090b18 55%, #080713 100%);
+}
+
+.arcade::before,
+.arcade::after {
+    position: absolute;
+    z-index: 0;
+    inset: 0;
+    content: "";
+    pointer-events: none;
+}
+
+.arcade::before {
+    opacity: 0.13;
+    background: repeating-linear-gradient(
+        to bottom,
+        rgba(255, 255, 255, 0.12) 0,
+        rgba(255, 255, 255, 0.12) 1px,
+        transparent 1px,
+        transparent 4px
+    );
+    animation: crt-flicker 5s steps(2, end) infinite;
+}
+
+.arcade::after {
+    inset: auto -25% -28%;
+    height: 60%;
+    opacity: 0.34;
+    background-image:
+        linear-gradient(rgba(108, 88, 194, 0.24) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(67, 195, 220, 0.18) 1px, transparent 1px);
+    background-size: 46px 34px;
+    mask-image: linear-gradient(to top, black, transparent 90%);
+    transform: perspective(220px) rotateX(58deg);
+    transform-origin: center top;
+    animation: grid-roll 3.2s linear infinite;
+}
+
+.retro-sun {
+    position: absolute;
+    z-index: 1;
+    top: 8%;
+    right: max(4%, calc((100vw - 1100px) / 2));
+    width: clamp(145px, 24vw, 270px);
+    aspect-ratio: 1;
+    border-radius: 50%;
+    background:
+        radial-gradient(circle, #03040a 0 42%, rgba(7, 9, 20, 0.98) 44% 49%, rgba(111, 65, 182, 0.55) 51%, rgba(30, 196, 218, 0.16) 58%, transparent 70%);
+    box-shadow:
+        0 0 45px rgba(123, 83, 212, 0.22),
+        0 0 120px rgba(48, 188, 219, 0.12);
+    opacity: 0.72;
+    animation: sun-pulse 8s ease-in-out infinite alternate;
+}
+
+.retro-sun::before,
+.retro-sun::after {
+    position: absolute;
+    inset: 14%;
+    border: 1px solid rgba(95, 217, 238, 0.35);
+    border-radius: 50%;
+    content: "";
+    transform: rotateX(68deg) rotate(-18deg);
+    animation: ring-orbit 12s linear infinite;
+}
+
+.retro-sun::after {
+    inset: 5%;
+    border-color: rgba(167, 112, 255, 0.3);
+    transform: rotateX(72deg) rotate(34deg);
+    animation-direction: reverse;
+    animation-duration: 17s;
+}
+
+.console {
+    position: relative;
+    z-index: 2;
+    width: min(100%, 500px);
+    padding: 26px;
+    border: 1px solid rgba(127, 149, 205, 0.2);
+    border-radius: 18px;
+    background:
+        linear-gradient(145deg, rgba(15, 18, 35, 0.94), rgba(7, 9, 19, 0.96));
+    box-shadow:
+        0 28px 90px rgba(0, 0, 0, 0.44),
+        0 0 48px rgba(67, 195, 220, 0.08),
+        inset 0 1px rgba(255, 255, 255, 0.055);
+    backdrop-filter: blur(14px);
+    animation: console-arrive 850ms cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+
+.console::before {
+    position: absolute;
+    top: -1px;
+    left: -45%;
+    width: 40%;
+    height: 2px;
+    background: linear-gradient(90deg, transparent, #7d72ff, #63e3e7, transparent);
+    content: "";
+    animation: neon-sweep 6s 1s ease-in-out infinite;
+}
+
+.topline,
+.readout-label,
+.footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.topline {
+    padding-bottom: 15px;
+    border-bottom: 1px solid rgba(127, 149, 205, 0.16);
+    color: #a4aec5;
+    font-family: "Cascadia Code", Consolas, monospace;
+    font-size: 0.62rem;
+    font-weight: 700;
+    letter-spacing: 0.13em;
+}
+
+.brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.brand-light {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: #6de6da;
+    box-shadow: 0 0 12px #6de6da;
+    animation: light-pulse 1.8s ease-in-out infinite;
+}
+
+.edition {
+    color: #747d98;
+}
+
+.edition span {
+    color: #7474ed;
+}
+
+.eyebrow {
+    margin: 28px 0 12px;
+    color: #8c82e8;
+    font-family: "Cascadia Code", Consolas, monospace;
+    font-size: 0.62rem;
+    font-weight: 700;
+    letter-spacing: 0.18em;
+    animation: fade-up 650ms 120ms both;
+}
+
 h1 {
-    color: green;
+    margin: 0;
+    font-size: clamp(2.8rem, 11vw, 4.5rem);
+    font-weight: 800;
+    line-height: 0.95;
+    letter-spacing: -0.07em;
+    animation: title-glitch-in 850ms 180ms cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+
+h1 span {
+    display: block;
+    color: #77dfe8;
+    background: linear-gradient(100deg, #65dbe5 0%, #8582ee 52%, #b18bff 100%);
+    background-clip: text;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    filter: drop-shadow(0 0 24px rgba(95, 188, 230, 0.2));
+}
+
+.intro {
+    margin: 16px 0 24px;
+    color: #a6aec4;
+    font-size: 0.98rem;
+    line-height: 1.7;
+    animation: fade-up 700ms 320ms both;
+}
+
+button {
+    display: flex;
+    width: 100%;
+    min-height: 52px;
+    align-items: center;
+    justify-content: center;
+    gap: 11px;
+    border: 1px solid rgba(117, 204, 229, 0.38);
+    border-radius: 9px;
+    padding: 0 18px;
+    background: linear-gradient(100deg, #312d77, #275b75 52%, #423176);
+    background-size: 200% 100%;
+    background-position: 100% 0;
+    box-shadow:
+        0 8px 26px rgba(58, 127, 179, 0.16),
+        inset 0 1px rgba(255, 255, 255, 0.13);
+    color: #fff;
+    font-family: inherit;
+    font-size: 0.92rem;
+    font-weight: 750;
+    letter-spacing: 0.025em;
+    cursor: pointer;
+    transition:
+        transform 180ms ease,
+        box-shadow 220ms ease,
+        background-position 500ms ease;
+    animation: fade-up 700ms 420ms both;
+}
+
+button:hover {
+    transform: translateY(-2px);
+    background-position: 0 0;
+    box-shadow:
+        0 12px 34px rgba(53, 162, 193, 0.28),
+        0 0 24px rgba(102, 113, 237, 0.18);
+}
+
+button:active {
+    transform: translateY(1px) scale(0.99);
+}
+
+button:focus-visible {
+    outline: 2px solid #8cf7ff;
+    outline-offset: 4px;
+}
+
+.spark {
+    color: #8ceaf0;
+    font-size: 1.1rem;
+    animation: spark-turn 5s linear infinite;
+}
+
+.button-arrow {
+    color: #b6c6ff;
+    transition: transform 180ms ease;
+}
+
+button:hover .button-arrow {
+    transform: translate(3px, -3px);
+}
+
+.color-readout {
+    margin-top: 20px;
+    border: 1px solid rgba(113, 137, 192, 0.2);
+    border-radius: 12px;
+    padding: 15px;
+    background: rgba(4, 6, 14, 0.68);
+    animation: fade-up 750ms 500ms both;
+}
+
+.readout-label {
+    gap: 10px;
+    color: #77819c;
+    font-family: "Cascadia Code", Consolas, monospace;
+    font-size: 0.58rem;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+}
+
+.signal {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    color: #83f1d0;
+}
+
+.signal::before {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: currentColor;
+    box-shadow: 0 0 9px currentColor;
+    content: "";
+    animation: light-pulse 1.6s ease-in-out infinite;
+}
+
+#color-unit {
+    min-height: 24px;
+    margin: 13px 0 10px;
+    color: #dfe9ff;
+    font-family: "Cascadia Code", Consolas, monospace;
+    font-size: 0.88rem;
+    letter-spacing: 0.04em;
+}
+
+#color-unit.is-changing {
+    animation: code-flicker 520ms steps(2, end);
 }
 
 #display {
-    width: 100px;
-    height: 100px;
+    height: 170px;
+    overflow: hidden;
+    border: 1px solid rgba(174, 193, 225, 0.22);
+    border-radius: 8px;
+    background:
+        linear-gradient(145deg, rgba(255, 255, 255, 0.08), transparent 42%),
+        #090b18;
+    box-shadow:
+        0 0 28px rgba(84, 105, 212, 0.12),
+        inset 0 1px rgba(255, 255, 255, 0.11);
+    transition: background-color 420ms ease, box-shadow 300ms ease;
+}
 
-    border: solid;
+#display.is-changing {
+    animation: swatch-flash 600ms ease-out;
+}
 
+.footer {
+    gap: 10px;
+    margin-top: 18px;
+    color: #68728c;
+    font-family: "Cascadia Code", Consolas, monospace;
+    font-size: 0.52rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    animation: fade-up 700ms 620ms both;
+}
+
+.footer-star {
+    color: #7d8df6;
+    font-size: 0.9rem;
+}
+
+@keyframes console-arrive {
+    from {
+        opacity: 0;
+        transform: translateY(22px) scale(0.97);
+        filter: blur(6px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+        filter: blur(0);
+    }
+}
+
+@keyframes fade-up {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes title-glitch-in {
+    0% {
+        opacity: 0;
+        transform: translateX(-8px);
+        text-shadow: 5px 0 rgba(87, 218, 234, 0.55), -5px 0 rgba(126, 103, 226, 0.55);
+        filter: blur(5px);
+    }
+    35% {
+        opacity: 1;
+        transform: translateX(2px);
+    }
+    55% {
+        transform: translateX(-1px);
+        text-shadow: 2px 0 rgba(87, 218, 234, 0.38), -2px 0 rgba(126, 103, 226, 0.38);
+    }
+    100% {
+        opacity: 1;
+        transform: translateX(0);
+        text-shadow: none;
+        filter: blur(0);
+    }
+}
+
+@keyframes neon-sweep {
+    0%, 15% {
+        left: -45%;
+    }
+    68%, 100% {
+        left: 110%;
+    }
+}
+
+@keyframes grid-roll {
+    to {
+        background-position: 0 68px, 46px 0;
+    }
+}
+
+@keyframes sun-pulse {
+    from {
+        transform: scale(0.96);
+        filter: hue-rotate(-12deg) brightness(0.78);
+    }
+    to {
+        transform: scale(1.04);
+        filter: hue-rotate(12deg) brightness(1.08);
+    }
+}
+
+@keyframes ring-orbit {
+    to {
+        rotate: 360deg;
+    }
+}
+
+@keyframes light-pulse {
+    0%, 100% {
+        opacity: 0.62;
+        transform: scale(0.86);
+    }
+    50% {
+        opacity: 1;
+        transform: scale(1.15);
+    }
+}
+
+@keyframes spark-turn {
+    to {
+        transform: rotate(180deg);
+    }
+}
+
+@keyframes code-flicker {
+    0%, 100% {
+        opacity: 1;
+        transform: translateX(0);
+    }
+    25% {
+        opacity: 0.28;
+        transform: translateX(-2px);
+    }
+    50% {
+        opacity: 0.9;
+        transform: translateX(2px);
+    }
+    75% {
+        opacity: 0.4;
+        transform: translateX(-1px);
+    }
+}
+
+@keyframes swatch-flash {
+    0% {
+        box-shadow: 0 0 0 rgba(108, 225, 237, 0);
+        filter: brightness(1.8) saturate(1.35);
+    }
+    55% {
+        box-shadow: 0 0 40px rgba(108, 225, 237, 0.38);
+        filter: brightness(1.2) saturate(1.2);
+    }
+    100% {
+        box-shadow: 0 0 28px rgba(84, 105, 212, 0.12);
+        filter: brightness(1) saturate(1);
+    }
+}
+
+@keyframes crt-flicker {
+    0%, 96%, 100% {
+        opacity: 0.2;
+    }
+    97% {
+        opacity: 0.28;
+    }
+    98% {
+        opacity: 0.16;
+    }
+}
+
+@media (max-width: 480px) {
+    .arcade {
+        padding: 18px 14px;
+    }
+
+    .console {
+        padding: 20px 17px;
+    }
+
+    .retro-sun {
+        top: 3%;
+        right: -8%;
+        opacity: 0.48;
+    }
+
+    #display {
+        height: 145px;
+    }
+
+    .footer {
+        font-size: 0.47rem;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        scroll-behavior: auto !important;
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+    }
 }

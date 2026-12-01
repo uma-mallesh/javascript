@@ -1,0 +1,470 @@
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+:root {
+    color-scheme: dark;
+    font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    font-synthesis: none;
+    text-rendering: optimizeLegibility;
+}
+
+body {
+    min-width: 320px;
+    min-height: 100vh;
+    margin: 0;
+    background: #070916;
+    color: #f5f7ff;
+}
+
+.scene {
+    position: relative;
+    display: grid;
+    min-height: 100vh;
+    place-items: center;
+    overflow: hidden;
+    isolation: isolate;
+    padding: 32px 22px;
+    background:
+        radial-gradient(ellipse at 50% 44%, rgba(35, 38, 91, 0.44), transparent 54%),
+        radial-gradient(circle at 12% 18%, rgba(31, 186, 212, 0.12), transparent 24rem),
+        linear-gradient(145deg, #070916 10%, #0c1022 60%, #090b19);
+}
+
+.scene::before,
+.scene::after {
+    position: absolute;
+    z-index: -2;
+    inset: 0;
+    content: "";
+    pointer-events: none;
+}
+
+.scene::before {
+    opacity: 0.4;
+    background-image:
+        radial-gradient(1px 1px at 12% 26%, #b8c6ff 98%, transparent),
+        radial-gradient(1px 1px at 76% 18%, #8de8ff 98%, transparent),
+        radial-gradient(2px 2px at 88% 73%, #b8c6ff 98%, transparent),
+        radial-gradient(1px 1px at 24% 84%, #8de8ff 98%, transparent),
+        radial-gradient(1px 1px at 60% 58%, #ffffff 98%, transparent);
+    background-size: 360px 360px, 420px 420px, 500px 500px, 460px 460px, 320px 320px;
+    animation: star-drift 32s linear infinite;
+}
+
+.scene::after {
+    z-index: -1;
+    opacity: 0.45;
+    background:
+        linear-gradient(rgba(141, 164, 220, 0.035) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(141, 164, 220, 0.035) 1px, transparent 1px);
+    background-size: 54px 54px;
+    mask-image: radial-gradient(ellipse at center, black 5%, transparent 76%);
+}
+
+.orbit {
+    position: absolute;
+    z-index: -1;
+    width: min(64vw, 760px);
+    aspect-ratio: 1;
+    border: 1px solid rgba(112, 218, 237, 0.09);
+    border-radius: 50%;
+    pointer-events: none;
+}
+
+.orbit::before,
+.orbit::after {
+    position: absolute;
+    inset: 12%;
+    border: 1px solid rgba(158, 125, 255, 0.08);
+    border-radius: inherit;
+    content: "";
+}
+
+.orbit::after {
+    inset: 25%;
+    border-color: rgba(112, 218, 237, 0.08);
+}
+
+.orbit-one {
+    top: -50%;
+    right: -24%;
+    animation: orbit-turn 46s linear infinite;
+}
+
+.orbit-two {
+    bottom: -62%;
+    left: -30%;
+    width: min(76vw, 900px);
+    border-color: rgba(158, 125, 255, 0.08);
+    animation: orbit-turn 58s linear infinite reverse;
+}
+
+.interface {
+    width: min(100%, 720px);
+    animation: interface-arrive 900ms cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+
+.system-bar,
+.footer,
+.panel-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.system-bar {
+    padding-bottom: 16px;
+    border-bottom: 1px solid rgba(161, 177, 219, 0.12);
+    color: #8390ad;
+    font-family: "Cascadia Code", "SFMono-Regular", Consolas, monospace;
+    font-size: 0.65rem;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    animation: fade-up 650ms 100ms both;
+}
+
+.system-mark,
+.live-status {
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+}
+
+.system-mark > span,
+.live-status > span {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: #55e8ce;
+    box-shadow: 0 0 12px rgba(85, 232, 206, 0.82);
+    animation: signal-pulse 2s ease-in-out infinite;
+}
+
+.system-index span {
+    color: #5de1ee;
+}
+
+.hero {
+    padding: clamp(44px, 8vw, 78px) 0 38px;
+}
+
+.eyebrow {
+    margin: 0 0 20px;
+    color: #77e4ed;
+    font-family: "Cascadia Code", "SFMono-Regular", Consolas, monospace;
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 0.22em;
+    animation: fade-up 650ms 180ms both;
+}
+
+h1 {
+    max-width: 700px;
+    margin: 0;
+    font-size: clamp(3rem, 9.5vw, 6.4rem);
+    font-weight: 760;
+    line-height: 0.99;
+    letter-spacing: -0.075em;
+    animation: title-arrive 950ms 240ms cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+
+h1 span {
+    display: block;
+    color: #75e6ed;
+    background: linear-gradient(100deg, #73e5ed 4%, #a5b4fc 52%, #d2a8ff 100%);
+    background-clip: text;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    filter: drop-shadow(0 0 28px rgba(112, 218, 237, 0.16));
+}
+
+.intro {
+    max-width: 510px;
+    margin: 22px 0 0;
+    color: #a4aec5;
+    font-size: clamp(0.98rem, 2.4vw, 1.12rem);
+    line-height: 1.8;
+    animation: fade-up 700ms 400ms both;
+}
+
+.control-panel {
+    position: relative;
+    overflow: hidden;
+    border: 1px solid rgba(137, 160, 211, 0.2);
+    border-radius: 18px;
+    padding: 22px;
+    background: linear-gradient(135deg, rgba(19, 26, 48, 0.92), rgba(11, 16, 32, 0.88));
+    box-shadow:
+        0 28px 80px rgba(0, 0, 0, 0.32),
+        inset 0 1px rgba(255, 255, 255, 0.05);
+    backdrop-filter: blur(18px);
+    animation: panel-arrive 850ms 480ms cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+
+.control-panel::before {
+    position: absolute;
+    top: 0;
+    left: -55%;
+    width: 42%;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, #70e7ef, transparent);
+    content: "";
+    animation: scan 5s 1.5s ease-in-out infinite;
+}
+
+.panel-top {
+    padding-bottom: 15px;
+    border-bottom: 1px solid rgba(137, 160, 211, 0.14);
+}
+
+.panel-label,
+.live-status {
+    color: #8998b5;
+    font-family: "Cascadia Code", "SFMono-Regular", Consolas, monospace;
+    font-size: 0.66rem;
+    font-weight: 700;
+    letter-spacing: 0.13em;
+}
+
+.live-status {
+    color: #63e8c1;
+}
+
+.response {
+    min-height: 32px;
+    margin: 18px 0 22px;
+    color: #e5ecff;
+    font-family: "Cascadia Code", "SFMono-Regular", Consolas, monospace;
+    font-size: clamp(0.9rem, 2.5vw, 1.05rem);
+    line-height: 1.65;
+    overflow-wrap: anywhere;
+}
+
+.response.is-active {
+    animation: response-flash 600ms ease both;
+}
+
+.cursor {
+    display: inline-block;
+    width: 8px;
+    height: 1.1em;
+    margin-left: 5px;
+    vertical-align: -0.18em;
+    background: #70e7ef;
+    box-shadow: 0 0 12px rgba(112, 231, 239, 0.6);
+    animation: cursor-blink 1s steps(2, start) infinite;
+}
+
+.response.is-active .cursor {
+    display: none;
+}
+
+button {
+    display: inline-flex;
+    min-height: 48px;
+    align-items: center;
+    justify-content: center;
+    gap: 22px;
+    border: 1px solid rgba(157, 169, 255, 0.36);
+    border-radius: 10px;
+    padding: 0 17px;
+    background: linear-gradient(110deg, #5149d9, #7168ed 52%, #5149d9);
+    background-size: 220% 100%;
+    background-position: 100% 0;
+    box-shadow:
+        0 8px 26px rgba(89, 77, 227, 0.24),
+        inset 0 1px rgba(255, 255, 255, 0.16);
+    color: #fff;
+    font-family: inherit;
+    font-size: 0.85rem;
+    font-weight: 650;
+    line-height: 1;
+    letter-spacing: 0.02em;
+    cursor: pointer;
+    transition:
+        transform 200ms ease,
+        box-shadow 200ms ease,
+        background-position 500ms ease;
+}
+
+button:hover {
+    transform: translateY(-2px);
+    background-position: 0 0;
+    box-shadow:
+        0 12px 32px rgba(89, 77, 227, 0.36),
+        inset 0 1px rgba(255, 255, 255, 0.22);
+}
+
+button:active {
+    transform: translateY(0) scale(0.98);
+}
+
+button:focus-visible {
+    outline: 2px solid #78e7ef;
+    outline-offset: 4px;
+}
+
+.button-arrow {
+    color: #a6f3f5;
+    font-size: 1.1rem;
+    transition: transform 200ms ease;
+}
+
+button:hover .button-arrow {
+    transform: translate(3px, -3px);
+}
+
+.footer {
+    gap: 12px;
+    margin-top: 20px;
+    color: #64708c;
+    font-family: "Cascadia Code", "SFMono-Regular", Consolas, monospace;
+    font-size: 0.58rem;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    animation: fade-up 700ms 680ms both;
+}
+
+.footer-line {
+    height: 1px;
+    flex: 1;
+    background: linear-gradient(90deg, rgba(121, 145, 197, 0.03), rgba(121, 145, 197, 0.24), rgba(121, 145, 197, 0.03));
+}
+
+@keyframes interface-arrive {
+    from {
+        opacity: 0;
+        transform: translateY(18px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes fade-up {
+    from {
+        opacity: 0;
+        transform: translateY(12px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes title-arrive {
+    from {
+        opacity: 0;
+        transform: translateY(24px);
+        filter: blur(8px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+        filter: blur(0);
+    }
+}
+
+@keyframes panel-arrive {
+    from {
+        opacity: 0;
+        transform: translateY(18px) scale(0.985);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+@keyframes response-flash {
+    0% {
+        opacity: 0.4;
+        transform: translateX(-6px);
+        text-shadow: 0 0 18px rgba(112, 231, 239, 0);
+    }
+    45% {
+        opacity: 1;
+        text-shadow: 0 0 18px rgba(112, 231, 239, 0.48);
+    }
+    100% {
+        transform: translateX(0);
+        text-shadow: 0 0 0 transparent;
+    }
+}
+
+@keyframes cursor-blink {
+    to {
+        visibility: hidden;
+    }
+}
+
+@keyframes signal-pulse {
+    0%, 100% {
+        opacity: 0.62;
+        transform: scale(0.88);
+    }
+    50% {
+        opacity: 1;
+        transform: scale(1.12);
+    }
+}
+
+@keyframes scan {
+    0%, 18% {
+        left: -55%;
+    }
+    68%, 100% {
+        left: 120%;
+    }
+}
+
+@keyframes star-drift {
+    to {
+        background-position: 80px 110px, -70px 90px, 120px -60px, -90px -110px, 70px 40px;
+    }
+}
+
+@keyframes orbit-turn {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+@media (max-width: 520px) {
+    .scene {
+        padding: 24px 18px;
+    }
+
+    .system-bar {
+        font-size: 0.58rem;
+        letter-spacing: 0.09em;
+    }
+
+    .hero {
+        padding: 52px 0 30px;
+    }
+
+    .control-panel {
+        padding: 18px;
+    }
+
+    .footer {
+        font-size: 0.5rem;
+        letter-spacing: 0.08em;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        scroll-behavior: auto !important;
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+    }
+}

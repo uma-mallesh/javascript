@@ -3,19 +3,46 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
+    <meta name="theme-color" content="#070916">
+    <title>DOM Explorer | Interactive Lab 03</title>
+    <link rel="stylesheet" href="style.css">
 </head>
 <body>
-    <h1>DOM</h1>
-    
-    <!-- <p class ="counting" id ="displaycount"> 0</p>
-    <button onclick="countInc()"> +</button>
-    <button onclick="countDec()"> -</button> -->
-    <p id="name">name</p>
-    <button onclick="sayHi">sayhello</button>
+    <main class="scene">
+        <div class="orbit orbit-one" aria-hidden="true"></div>
+        <div class="orbit orbit-two" aria-hidden="true"></div>
 
-    <!-- <button onclick="changeText()">change text</button>
-    <p class="para" id="display" > Uma </p> -->
+        <section class="interface" aria-labelledby="page-title">
+            <header class="system-bar">
+                <span class="system-mark"><span></span> INTERACTIVE LAB</span>
+                <span class="system-index">DOM EXPLORER <span>// 03</span></span>
+            </header>
+
+            <div class="hero">
+                <p class="eyebrow">YOUR CODE. YOUR CANVAS.</p>
+                <h1 id="page-title">Make the page <span>respond.</span></h1>
+                <p class="intro">The DOM connects JavaScript to every element on screen. Send a signal and watch this interface come alive.</p>
+            </div>
+
+            <section class="control-panel" aria-label="DOM interaction demo">
+                <div class="panel-top">
+                    <span class="panel-label">SYSTEM RESPONSE</span>
+                    <span class="live-status"><span></span> STANDBY</span>
+                </div>
+                <p id="name" class="response" aria-live="polite"><span class="response-text">Awaiting your signal</span><span class="cursor" aria-hidden="true"></span></p>
+                <button id="hello-button" type="button">
+                    <span>Trigger interaction</span>
+                    <span class="button-arrow" aria-hidden="true">↗</span>
+                </button>
+            </section>
+
+            <footer class="footer">
+                <span>DOCUMENT OBJECT MODEL</span>
+                <span class="footer-line"></span>
+                <span>READY TO CONNECT</span>
+            </footer>
+        </section>
+    </main>
     <script src="task.js"></script>
 </body>
 </html>
