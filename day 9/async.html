@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#c7ff00">
+    <title>Object Market | Drop 01</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header class="hero">
+        <div class="hero-inner">
+            <p class="eyebrow">Object Market &nbsp; /// &nbsp; Drop 01</p>
+            <h1>Dress like<br><span>you mean it.</span></h1>
+            <p class="hero-copy">New-season energy. Everyday pieces. Zero background character fits.</p>
+        </div>
+    </header>
+
+    <main>
+        <section class="toolbar" aria-label="Product filters">
+            <input id="search" type="search" placeholder="Search products..." aria-label="Search products">
+            <select id="category-filter" aria-label="Filter by category">
+                <option value="">All categories</option>
+            </select>
+            <select id="sort-order" aria-label="Sort products">
+                <option value="featured">Featured order</option>
+                <option value="price-low">Price: low to high</option>
+                <option value="price-high">Price: high to low</option>
+                <option value="rating">Top rated</option>
+            </select>
+        </section>
+
+        <div class="results-line">
+            <h2>Fresh from the drop <span aria-hidden="true">✳</span></h2>
+            <span id="result-count" aria-live="polite"></span>
+        </div>
+
+        <p id="message" class="message" role="status">Loading the collection...</p>
+        <section id="container" aria-label="Products"></section>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>
